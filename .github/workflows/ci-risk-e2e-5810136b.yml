@@ -1,0 +1,20 @@
+name: CI Risk end-to-end 5810136b
+on:
+  push:
+    branches:
+      - ci-risk-e2e-5810136b
+permissions:
+  contents: read
+jobs:
+  preview:
+    name: CI Risk preview
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 25
+  main:
+    name: Main CI
+    needs: preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run test with an expected failure
+        run: exit 1
